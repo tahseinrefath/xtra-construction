@@ -1,0 +1,21 @@
+<section class="process">
+    <div class="container process-in">
+        <div class="process-left reveal">
+            <span class="watermark">HOW?</span>
+            <p class="eyebrow">PROCESS OF CONSTRUCTION</p>
+            <h2>How it works<br>in construction?</h2>
+            <p class="lead">Slogan creation for your construction company is crucial for the overall branding.</p>
+            <div class="photo-frame">
+                <img src="{{ url_for('static', filename='img/process.svg') }}" alt="Workers on site">
+            </div>
+        </div>
+        <div class="process-right">
+            {% for s in steps %}
+            <div class="step reveal">
+                <span class="step-no">{{ s.no }}</span>
+                <div><h4>{{ s.title }}</h4><p>{{ s.text }}</p></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

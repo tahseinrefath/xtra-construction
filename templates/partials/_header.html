@@ -1,0 +1,36 @@
+<header class="site-header" id="siteHeader">
+    <div class="header-in">
+        {% include "partials/_logo.html" %}
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li><a href="{{ url_for('home') }}" class="nav-home {{ 'active' if page == 'home' }}" aria-label="Home">{{ icon('home') }}</a></li>
+                <li><a href="{{ url_for('about') }}" class="{{ 'active' if page == 'about' }}">About</a></li>
+                <li><a href="{{ url_for('services') }}" class="{{ 'active' if page == 'services' }}">Services</a></li>
+                <li><a href="{{ url_for('faq') }}" class="{{ 'active' if page == 'faq' }}">FAQ</a></li>
+                <li><a href="{{ url_for('blog') }}" class="{{ 'active' if page == 'blog' }}">Blog</a></li>
+                <li class="has-sub">
+                    <a href="#" class="sub-toggle">Pages {{ icon('chev-down', 'caret') }}</a>
+                    <ul class="sub-menu">
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('services') }}">Our Services</a></li>
+                        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                        <li><a href="{{ url_for('blog') }}">Blog</a></li>
+                    </ul>
+                </li>
+                <li><a href="{{ url_for('contact') }}" class="{{ 'active' if page == 'contact' }}">Contact</a></li>
+                <li><button class="search-btn" id="searchBtn" aria-label="Search">{{ icon('search') }}</button></li>
+                <li><a href="{{ url_for('contact') }}" class="btn-consult">Free Consultation</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="search-box" id="searchBox">
+        <form action="{{ url_for('services') }}" method="get" id="searchForm">
+            <input type="text" name="q" placeholder="Type and press enter..." aria-label="Search">
+            <button type="submit" aria-label="Search">{{ icon('search') }}</button>
+        </form>
+    </div>
+</header>

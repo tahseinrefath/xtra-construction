@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Services - XTRA Construction{% endblock %}
+{% block content %}
+{% set banner_title = 'Services' %}
+{% include "partials/_banner.html" %}
+
+<section class="svc-four">
+    <div class="svc-four-bg"></div>
+    <div class="container">
+        <div class="sec-head center reveal">
+            <span class="watermark">SERVICES</span>
+            <p class="eyebrow">WHAT WE CAN DO FOR YOU</p>
+            <h2>Our construction services</h2>
+        </div>
+        <div class="svc-four-grid">
+            {% for c in cards %}
+            <article class="four-card reveal">
+                <span class="four-ico">{{ icon(c.icon) }}</span>
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.text }}</p>
+                <a href="{{ url_for('contact') }}" class="four-btn">Contact us</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% include "partials/_tips.html" %}
+{% include "partials/_services_two.html" %}
+{% include "partials/_cta.html" %}
+{% include "partials/_process.html" %}
+{% include "partials/_quote.html" %}
+{% endblock %}

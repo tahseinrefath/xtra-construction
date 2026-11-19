@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 525" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d97c9"/><stop offset="1" stop-color="#b9c8da"/></linearGradient>
+    <filter id="b2"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="p2" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#e9e6df"/><rect width="15" height="30" fill="#8a8a7a" opacity=".5"/><rect width="30" height="15" fill="#6f6f60" opacity=".45"/></pattern>
+  </defs>
+  <rect width="420" height="525" fill="url(#s2)"/>
+  <g filter="url(#b2)"><rect x="250" y="260" width="170" height="265" fill="#8d8fa0"/><rect x="270" y="290" width="40" height="30" fill="#c4c7d4"/><rect x="330" y="290" width="40" height="30" fill="#c4c7d4"/><path d="M0 300H120L160 260H260" stroke="#b34a2a" stroke-width="6" fill="none"/></g>
+  <path d="M90 525C90 400 130 300 230 285L420 300V525Z" fill="url(#p2)"/>
+  <path d="M80 525 110 420C130 360 210 340 300 360L330 525Z" fill="url(#p2)" opacity=".85"/>
+  <path d="M150 370C150 290 270 290 270 370L285 420H135Z" fill="#f5c61e"/>
+  <path d="M140 420H290V440H140Z" fill="#dba90f"/>
+  <path d="M70 450c40-40 110-40 130 0l30 75H40z" fill="#2c2c34" opacity=".65"/>
+  <rect x="190" y="460" width="70" height="30" fill="#4a3a2a" opacity=".8"/>
+</svg>

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   HEADER - top bar, logo, navigation, sticky behaviour
+   ========================================================================== */
+.topbar { background: var(--navy); height: 55px; position: relative; z-index: 60; }
+.topbar-in { height: 100%; padding: 0 85px; display: flex; align-items: center; justify-content: space-between; }
+.topbar-call { margin: 0; font-size: 14px; color: #9ba5b3; display: flex; align-items: center; gap: 10px; }
+.topbar-call a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 15px; transition: color .3s; }
+.topbar-call a .ico { color: var(--yellow); font-size: 17px; }
+.topbar-call a:hover { color: var(--yellow); }
+
+.social { display: flex; align-items: center; }
+.social a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: .3s; }
+.social-top { gap: 6px; }
+.social-top a { color: #fff; }
+.social-top a:hover, .social-foot a:hover { color: #fff; }
+.s-fb:hover { background: #3b5998 !important; }
+.s-tw:hover { background: #1da1f2 !important; }
+.s-ig:hover { background: #d6249f !important; }
+.s-in:hover { background: #0a66c2 !important; }
+.s-yt:hover { background: #e03b2a !important; }
+
+/* ---- header ---- */
+.site-header { position: absolute; top: 55px; left: 0; right: 0; z-index: 50; transition: transform .45s ease, background .3s, box-shadow .3s; }
+body:not(.page-home) .site-header { background: #fff; }
+.header-in { padding: 24px 85px; display: flex; align-items: center; justify-content: space-between; }
+
+.logo { display: inline-flex; align-items: center; gap: 24px; }
+.logo-mark { width: 66px; height: 92px; transition: .3s; }
+.lm-a { fill: var(--navy); }
+.lm-b { fill: var(--yellow); }
+.logo-text { display: flex; flex-direction: column; line-height: 1; color: var(--navy); }
+.logo-text b { font-size: 37px; font-weight: 700; letter-spacing: 2px; }
+.logo-text span { font-size: 21px; font-weight: 300; letter-spacing: .5px; margin-top: 4px; }
+
+.main-nav > ul { display: flex; align-items: center; gap: 42px; }
+.main-nav a { font-size: 15.500px; font-weight: 500; color: var(--navy); position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 8px 0; }
+.main-nav a:not(.btn-consult)::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.main-nav a:not(.btn-consult):hover::after, .main-nav a.active::after { transform: scaleX(1); }
+.nav-home { font-size: 19px !important; }
+.nav-home::after { height: 7px !important; bottom: 2px !important; width: 28px !important; left: 50% !important; margin-left: -14px; transform-origin: center !important; z-index: -1; }
+.nav-home { z-index: 1; }
+.nav-home.active::after { transform: scaleX(1) !important; opacity: .55; }
+.caret { font-size: 13px; }
+.search-btn { background: none; border: 0; font-size: 22px; color: var(--navy); padding: 0; display: flex; }
+.search-btn:hover { color: var(--yellow); }
+.btn-consult { background: #fff; padding: 23px 32px !important; font-weight: 600 !important; box-shadow: 0 12px 35px rgba(0, 0, 0, .1); transition: .3s; }
+.btn-consult:hover { background: var(--navy); color: #fff !important; }
+
+/* dropdown */
+.has-sub { position: relative; }
+.sub-menu { position: absolute; top: 100%; left: -20px; min-width: 190px; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,.12); padding: 10px 0; opacity: 0; visibility: hidden; transform: translateY(15px); transition: .3s; border-top: 3px solid var(--yellow); }
+.has-sub:hover .sub-menu, .has-sub.open .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.sub-menu a { display: block; padding: 10px 24px; width: 100%; }
+.sub-menu a::after { display: none; }
+.sub-menu a:hover { color: var(--yellow); }
+
+/* search drop */
+.search-box { position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); padding: 0 85px; max-height: 0; overflow: hidden; transition: max-height .4s, padding .4s; }
+.search-box.open { max-height: 120px; padding: 24px 85px; }
+.search-box form { display: flex; border-bottom: 2px solid var(--yellow); }
+.search-box input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: 400 18px var(--font); padding: 10px 0; }
+.search-box button { background: none; border: 0; color: var(--yellow); font-size: 22px; }
+
+/* sticky state (JS adds these classes) */
+.site-header.is-fixed { position: fixed; top: 0; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .08); animation: dropIn .45s ease; }
+.site-header.is-fixed .header-in { padding-top: 10px; padding-bottom: 10px; }
+.site-header.is-fixed .logo-mark { width: 44px; height: 62px; }
+.site-header.is-fixed .logo-text b { font-size: 28px; }
+.site-header.is-fixed .logo-text span { font-size: 16px; }
+.site-header.is-hidden { transform: translateY(-110%); }
+@keyframes dropIn { from { transform: translateY(-100%); } to { transform: none; } }
+
+.nav-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; flex-direction: column; justify-content: center; gap: 6px; padding: 10px; }
+.nav-toggle span { display: block; height: 3px; background: var(--navy); transition: .3s; }

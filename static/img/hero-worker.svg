@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 700">
+  <defs>
+    <pattern id="plaid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#f2f4f8"/>
+      <rect width="17" height="34" fill="#5f7fb0" opacity=".55"/>
+      <rect width="34" height="17" fill="#3a5a8c" opacity=".45"/>
+      <rect x="0" y="0" width="3" height="34" fill="#1f3558" opacity=".6"/>
+      <rect x="0" y="0" width="34" height="3" fill="#1f3558" opacity=".6"/>
+    </pattern>
+    <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#e3a77c"/><stop offset="1" stop-color="#f0c19c"/></linearGradient>
+    <linearGradient id="hat" x1="0" x2="1"><stop offset="0" stop-color="#f7c91f"/><stop offset=".6" stop-color="#ffd934"/><stop offset="1" stop-color="#e5ae0c"/></linearGradient>
+  </defs>
+  <!-- shirt -->
+  <path d="M60 700C75 590 150 535 240 515L350 515C450 535 530 590 560 700Z" fill="url(#plaid)"/>
+  <path d="M215 512 290 640 365 512Z" fill="#fff"/>
+  <!-- neck -->
+  <path d="M235 430h110v90c-30 40-80 40-110 0z" fill="#d89d74"/>
+  <!-- earmuffs -->
+  <path d="M215 500C150 470 140 590 205 600L260 560Z" fill="#f5c61e"/>
+  <ellipse cx="195" cy="545" rx="50" ry="62" fill="#f5c61e" transform="rotate(-18 195 545)"/>
+  <ellipse cx="205" cy="548" rx="30" ry="40" fill="#2b2b2b" transform="rotate(-18 205 548)"/>
+  <ellipse cx="400" cy="560" rx="50" ry="62" fill="#f5c61e" transform="rotate(22 400 560)"/>
+  <ellipse cx="392" cy="563" rx="30" ry="40" fill="#2b2b2b" transform="rotate(22 392 563)"/>
+  <!-- head -->
+  <ellipse cx="290" cy="340" rx="108" ry="128" fill="url(#skin)"/>
+  <ellipse cx="182" cy="350" rx="16" ry="30" fill="#e3a77c"/>
+  <ellipse cx="398" cy="350" rx="16" ry="30" fill="#e3a77c"/>
+  <!-- beard -->
+  <path d="M188 360C190 450 240 480 290 480S392 450 394 360C370 395 340 405 290 405S210 395 188 360Z" fill="#5a4332"/>
+  <path d="M236 418C262 440 318 440 344 418 330 400 250 400 236 418Z" fill="#f4f4f4"/>
+  <path d="M244 420C268 438 312 438 336 420Z" fill="#fff"/>
+  <path d="M270 385C285 392 300 392 312 385" stroke="#5a4332" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M290 330 280 372h22z" fill="#d89d74" opacity=".6"/>
+  <!-- goggles -->
+  <path d="M196 322h190v34c0 18-14 26-30 26h-44c-12 0-18-6-22-14-4 8-10 14-22 14h-44c-16 0-28-8-28-26z" fill="#dfe8ee" opacity=".55" stroke="#586068" stroke-width="5"/>
+  <path d="M196 322c-10 4-16 8-16 14M386 322c10 4 16 8 16 14" stroke="#586068" stroke-width="6" fill="none"/>
+  <path d="M224 342q18-14 38 0M320 342q18-14 38 0" stroke="#3a2a20" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M210 296q36-16 72-6M298 290q36-10 72 6" stroke="#5a4332" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <!-- hard hat -->
+  <path d="M168 288C160 130 420 130 412 288Z" fill="url(#hat)"/>
+  <path d="M150 292C190 270 390 270 430 292L430 306C390 288 190 288 150 306Z" fill="#e4ab0b"/>
+  <path d="M282 140v146M246 150v136M318 150v136" stroke="#d29c06" stroke-width="7" opacity=".7"/>
+  <path d="M215 200q40-50 110-40" stroke="#fff" stroke-width="14" fill="none" opacity=".35" stroke-linecap="round"/>
+  <!-- thumbs up -->
+  <path d="M40 700V610c0-30 24-48 52-48h28l-6 100v38z" fill="#d89d74"/>
+  <path d="M82 566c-4-60 10-90 28-90s22 22 14 60l-6 36z" fill="#e3a77c"/>
+</svg>

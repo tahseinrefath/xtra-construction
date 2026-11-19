@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}FAQ - XTRA Construction{% endblock %}
+{% block content %}
+{% set banner_title = 'FAQ' %}
+{% include "partials/_banner.html" %}
+<section class="faq">
+    <div class="container">
+        <div class="sec-head center reveal">
+            <span class="watermark">FAQ</span>
+            <p class="eyebrow">QUESTIONS &amp; ANSWERS</p>
+            <h2>Frequently asked questions</h2>
+        </div>
+        <div class="accordion">
+            {% for q, a in faqs %}
+            <div class="acc-item">
+                <button class="acc-q" aria-expanded="false">{{ q }}{{ icon('chev-down') }}</button>
+                <div class="acc-a"><p>{{ a }}</p></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% include "partials/_cta.html" %}
+{% endblock %}

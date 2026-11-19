@@ -1,0 +1,19 @@
+<section class="svc-two">
+    <div class="container">
+        <div class="sec-head center reveal">
+            <span class="watermark">SERVICES</span>
+            <p class="eyebrow">WHAT WE CAN DO FOR YOU</p>
+            <h2>Our construction services</h2>
+        </div>
+        <div class="svc-two-grid">
+            {% for s in services %}
+            <article class="svc-card reveal">
+                <span class="svc-ico">{{ icon(s.icon) }}</span>
+                <h4>{{ s.title }}</h4>
+                <p>{{ s.text }}</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-navy btn-sm">Read More</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

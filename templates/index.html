@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}XTRA Construction - Home{% endblock %}
+{% block content %}
+
+<section class="hero" id="hero">
+    <div class="hero-slides">
+
+        <!-- Slide 1 -->
+        <div class="slide slide-1 is-active">
+            <div class="stripes"><i></i><i></i><i></i></div>
+            <img class="hero-worker" src="{{ url_for('static', filename='img/hero-worker.svg') }}" alt="Smiling site worker">
+            <div class="container slide-in">
+                <h1 class="hero-title"><span>START</span><span>NEW</span><span class="y">PROJECTS</span></h1>
+                <p class="hero-sub">Don’t get framed by the competition,<br>trust our solid reputation.</p>
+                <a href="#" class="watch" id="watchBtn">
+                    <span class="play">{{ icon('play') }}</span>
+                    <span class="watch-text"><small>Watch video</small><b>Why choose us?</b></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide-2">
+            <div class="slide-photo"></div>
+            <div class="slide-boxes">
+                <h2 class="box-navy">Committed to superior quality and results</h2>
+                <h3 class="box-yellow">We'll get it done, like us there are none</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-arrows">
+        <button id="prevSlide" aria-label="Previous slide">{{ icon('chev-left') }}</button>
+        <button id="nextSlide" aria-label="Next slide">{{ icon('chev-right') }}</button>
+    </div>
+</section>
+
+{% include "partials/_tips.html" %}
+{% include "partials/_services_two.html" %}
+{% include "partials/_cta.html" %}
+{% include "partials/_process.html" %}
+{% include "partials/_quote.html" %}
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-box">
+        <button class="video-close" id="videoClose" aria-label="Close">&times;</button>
+        <div class="video-placeholder">{{ icon('play') }}<p>Why choose us? - add your video here</p></div>
+    </div>
+</div>
+{% endblock %}

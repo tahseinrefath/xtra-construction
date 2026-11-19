@@ -1,0 +1,22 @@
+<section class="tips">
+    <div class="container tips-head">
+        <div>
+            <p class="eyebrow">CONSTRUCTION TIPS</p>
+            <h2>We know what your needs are</h2>
+        </div>
+        <p class="tips-text">Slogan creation for your construction company is crucial for the overall branding. And branding in today’s world can’t be ignored, We hope that the above Construction Slogans. Don’t forget to share it on social media and related building communities.</p>
+    </div>
+    <div class="container tiles">
+        {% for t in tips %}
+        <article class="tile" tabindex="0">
+            <img src="{{ url_for('static', filename='img/' ~ t.image) }}" alt="{{ t.title }}">
+            <div class="tile-cap"><span>{{ t.title }}</span>{{ icon('chev-up') }}</div>
+            <div class="tile-card">
+                <h4>{{ t.title }}</h4>
+                <p>{{ t.text }}</p>
+                <a href="{{ url_for('services') }}" class="btn btn-white btn-sm">Learn More ...</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

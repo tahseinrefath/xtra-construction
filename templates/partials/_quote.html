@@ -1,0 +1,27 @@
+<section class="quote">
+    <div class="container quote-in">
+        <div class="quote-left reveal">
+            <span class="watermark">QUOTE</span>
+            <p class="eyebrow">INTERESTED IN CONSTRUCTION?</p>
+            <h2>Request a free and<br>fair quote</h2>
+            <p class="lead">Slogan creation for your construction company is crucial for the overall branding. And branding in today’s world can’t be ignored, We hope that the above Construction Slogans. Don’t forget to share it on social media.</p>
+        </div>
+        <form class="form form-yellow ajax-form" action="{{ url_for('api_quote') }}" method="post" novalidate>
+            <div class="row">
+                <label>Your Name (required)<input type="text" name="name"><em class="err"></em></label>
+                <label>Your Email (required)<input type="email" name="email"><em class="err"></em></label>
+            </div>
+            <div class="row">
+                <label>Subject<input type="text" name="subject"></label>
+                <label>Departemant
+                    <select name="department">{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select>
+                </label>
+            </div>
+            <label>Your Message<textarea name="message" rows="6"></textarea><em class="err"></em></label>
+            <div class="form-foot">
+                <p class="form-status" role="status"></p>
+                <button type="submit" class="btn btn-navy">Send</button>
+            </div>
+        </form>
+    </div>
+</section>

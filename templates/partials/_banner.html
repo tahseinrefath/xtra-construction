@@ -1,0 +1,7 @@
+{# Inner-page title banner: set `banner_title` before including #}
+<section class="page-banner">
+    <div class="container banner-in">
+        <h1>{{ banner_title }}</h1>
+        <p class="crumbs"><a href="{{ url_for('home') }}" aria-label="Home">{{ icon('home') }}</a>{{ icon('dbl-right') }}<span>{{ banner_title }}</span></p>
+    </div>
+</section>

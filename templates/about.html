@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}About - XTRA Construction{% endblock %}
+{% block content %}
+{% set banner_title = 'About' %}
+{% include "partials/_banner.html" %}
+
+<section class="about">
+    <div class="container about-in">
+        <div class="about-left reveal">
+            <span class="watermark">ABOUT</span>
+            <p class="eyebrow">ABOUT OUR COMPANY</p>
+            <h2>It's all about construction company</h2>
+        </div>
+        <div class="about-right reveal">
+            <p>A company is a separate legal entity and can incur debt, sue and be sued. The company’s shareholders the owners can limit their personal liability and are generally not responsible for company debts. A company is a complex business structure and has high set-up and reporting costs. You can form a company as either a private also known as proprietary or public entity. A registered company must have at least one director and a company secretary unless it is a private company A company is a complex business structure and has high set-up and reporting costs. You can form a company as either a private also known as proprietary or public entity. A registered company must have at least one director and a company secretary unless it is a private construction company.</p>
+            <ul class="checklist">
+                {% for c in checklist %}<li><span class="tick">{{ icon('check') }}</span>{{ c }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% include "partials/_cta.html" %}
+{% endblock %}

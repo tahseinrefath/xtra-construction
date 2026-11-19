@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Blog - XTRA Construction{% endblock %}
+{% block content %}
+{% set banner_title = 'Blog' %}
+{% include "partials/_banner.html" %}
+<section class="blog">
+    <div class="container">
+        <div class="sec-head center reveal">
+            <span class="watermark">BLOG</span>
+            <p class="eyebrow">LATEST NEWS</p>
+            <h2>From our construction blog</h2>
+        </div>
+        <div class="post-grid">
+            {% for title, date, text in posts %}
+            <article class="post reveal">
+                <div class="post-img"></div>
+                <div class="post-body"><small>{{ date }}</small><h4>{{ title }}</h4><p>{{ text }}</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-navy btn-sm">Read More</a></div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

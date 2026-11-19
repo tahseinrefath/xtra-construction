@@ -1,0 +1,67 @@
+/* ==========================================================================
+   HERO SLIDER
+   ========================================================================== */
+.hero { position: relative; height: 980px; overflow: hidden; background: #fff; }
+.hero-slides, .slide { position: absolute; inset: 0; }
+.slide { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
+.slide.is-active { opacity: 1; visibility: visible; }
+
+/* ---- slide 1 ---- */
+.stripes i { position: absolute; inset: 0; }
+.stripes i:nth-child(1) { background: #fdf6e1; clip-path: polygon(82% 0, 100% 0, 100% 100%, 59% 100%); }
+.stripes i:nth-child(2) { background: var(--yellow-soft); clip-path: polygon(92% 0, 100% 0, 100% 100%, 69.500% 100%); }
+.stripes i:nth-child(3) { background: var(--yellow); clip-path: polygon(97.500% 0, 100% 0, 100% 100%, 75.500% 100%); }
+.slide-1.is-active .stripes i { animation: stripeIn 1.2s ease both; }
+.slide-1.is-active .stripes i:nth-child(2) { animation-delay: .15s; }
+.slide-1.is-active .stripes i:nth-child(3) { animation-delay: .3s; }
+@keyframes stripeIn { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.hero-worker { position: absolute; bottom: 0; left: 36%; height: 83%; filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); }
+.slide-1.is-active .hero-worker { animation: workerIn 1.1s .2s ease both; }
+@keyframes workerIn { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+
+.slide-in { position: absolute; left: 0; right: 0; top: 0; bottom: 0; padding-left: 123px !important; max-width: none; margin: 0; }
+.hero-title { position: absolute; top: 320px; left: 123px; font-size: 77px; font-weight: 700; line-height: 62px; letter-spacing: -.5px; color: var(--navy); display: flex; flex-direction: column; }
+.hero-title span { display: block; overflow: hidden; }
+.hero-title .y { color: var(--yellow); }
+.slide-1.is-active .hero-title span { animation: titleUp .8s ease both; }
+.slide-1.is-active .hero-title span:nth-child(2) { animation-delay: .15s; }
+.slide-1.is-active .hero-title span:nth-child(3) { animation-delay: .3s; }
+@keyframes titleUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+.hero-sub { position: absolute; left: 123px; top: 563px; margin: 0; font: 400 25px/1.4 var(--serif); color: #222; }
+.slide-1.is-active .hero-sub { animation: titleUp .9s .5s ease both; }
+
+.watch { position: absolute; left: 123px; top: 744px; display: flex; align-items: center; gap: 22px; }
+.slide-1.is-active .watch { animation: titleUp .9s .7s ease both; }
+.play { width: 74px; height: 74px; border-radius: 50%; background: #3a4147; color: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 0 0 7px rgba(255,255,255,.7), 0 8px 24px rgba(0,0,0,.22); transition: .3s; }
+.watch:hover .play { transform: scale(1.1); background: var(--navy); }
+.watch-text { display: flex; flex-direction: column; font-family: var(--serif); line-height: 1.3; }
+.watch-text small { font-size: 18px; color: #777; }
+.watch-text b { font-size: 21px; color: var(--navy); transition: color .3s; }
+.watch:hover b { color: var(--yellow); }
+
+/* ---- slide 2 ---- */
+.slide-photo { position: absolute; inset: 0; background: #d8b48a url("../img/hero-wood.svg") center / cover no-repeat; transform: scale(1.08); transition: transform 6s ease; }
+.slide-2.is-active .slide-photo { transform: scale(1); }
+.slide-boxes { position: absolute; left: 50%; top: 380px; width: min(1090px, 90%); transform: translateX(-50%); text-align: center; }
+.box-navy { background: var(--navy); color: var(--yellow); font: 700 51px/1.2 var(--serif); padding: 42px 30px 70px; }
+.box-yellow { background: var(--yellow); color: var(--navy); font: 700 40px/1.2 var(--serif); padding: 38px 30px; width: 74%; margin: -36px auto 0; position: relative; }
+.slide-2.is-active .box-navy { animation: fromLeft .9s .2s ease both; }
+.slide-2.is-active .box-yellow { animation: fromRight .9s .5s ease both; }
+@keyframes fromLeft { from { opacity: 0; transform: translateX(-120px); } to { opacity: 1; transform: none; } }
+@keyframes fromRight { from { opacity: 0; transform: translateX(120px); } to { opacity: 1; transform: none; } }
+
+/* ---- arrows ---- */
+.hero-arrows { position: absolute; right: 120px; bottom: 100px; z-index: 5; display: flex; gap: 22px; }
+.hero-arrows button { background: none; border: 0; font-size: 28px; color: #c9c9c9; padding: 6px; transition: .3s; }
+.hero-arrows button:hover { color: var(--yellow); transform: scale(1.2); }
+.hero[data-slide="2"] .hero-arrows button { color: #fff; }
+
+/* ---- video modal ---- */
+.video-modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 9000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: .35s; }
+.video-modal.open { opacity: 1; visibility: visible; }
+.video-box { position: relative; width: min(900px, 90%); aspect-ratio: 16/9; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+.video-placeholder { color: #fff; text-align: center; font-size: 60px; }
+.video-placeholder p { font-size: 16px; color: #aab; }
+.video-close { position: absolute; top: -46px; right: 0; background: none; border: 0; color: #fff; font-size: 40px; line-height: 1; }

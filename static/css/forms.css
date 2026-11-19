@@ -1,0 +1,45 @@
+/* ==========================================================================
+   FORMS - quote (yellow) and contact (navy)
+   ========================================================================== */
+.form label { display: block; font-size: 16px; font-weight: 400; margin-bottom: 16px; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form input, .form select, .form textarea {
+    display: block; width: 100%; margin-top: 6px; border: 0; outline: 0; border-radius: 0;
+    font: 400 15px var(--font); padding: 0 18px; height: 56px; transition: box-shadow .3s, background .3s;
+}
+.form textarea { height: 165px; padding: 14px 18px; resize: vertical; }
+.form select { appearance: none; -webkit-appearance: none; font-size: 15px; font-weight: 500; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-repeat: no-repeat; background-position: calc(100% - 10px) 60%; }
+.form .err { display: block; font-style: normal; font-size: 12px; color: #d33; min-height: 0; margin-top: 3px; }
+.form input.invalid, .form textarea.invalid { box-shadow: 0 0 0 2px #d33; }
+.form-foot { display: flex; align-items: center; justify-content: flex-end; gap: 20px; margin-top: 6px; }
+.form-foot-left { justify-content: flex-start; flex-direction: row; }
+.form-status { margin: 0; font-size: 14px; font-weight: 500; }
+.form-status.ok { color: #1e8e3e; }
+.form-status.bad { color: #d33; }
+.form .btn { padding: 0 42px; height: 56px; font-size: 17px; display: inline-flex; align-items: center; }
+.form .btn:disabled { opacity: .6; pointer-events: none; }
+
+/* yellow quote form */
+.form-yellow { background: var(--yellow); padding: 70px 77px 56px; color: #3b3a2d; position: relative; z-index: 2; }
+.form-yellow input, .form-yellow select, .form-yellow textarea { background: #fff; color: var(--navy); }
+.form-yellow input:focus, .form-yellow textarea:focus, .form-yellow select:focus { box-shadow: 0 0 0 2px var(--navy); }
+.form-yellow .form-status.ok { color: var(--navy); }
+
+/* navy contact form */
+.form-navy { background: var(--navy); padding: 52px 50px 56px; color: #8d99a9; box-shadow: 0 25px 60px rgba(37, 49, 66, .35); }
+.form-navy input, .form-navy select, .form-navy textarea { background: #323f51; color: #fff; border: 1px solid #46566c; }
+.form-navy input:focus, .form-navy textarea:focus, .form-navy select:focus { box-shadow: 0 0 0 2px var(--yellow); }
+.form-navy .form-status.ok { color: #7fe3a1; }
+.form-navy .form-status.bad { color: #ff9b9b; }
+
+/* quote section layout */
+.quote { position: relative; padding: 0 0 70px; }
+.quote { margin-top: 0; padding: 0 0 245px; }
+.quote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 132px; width: 56.600%; background: var(--navy); }
+.quote-in { position: relative; display: grid; grid-template-columns: 1fr 680px; gap: 40px; align-items: start; padding-bottom: 0; }
+.quote-left { position: relative; padding: 150px 0 120px 40px; max-width: 660px; }
+.quote-left .watermark { top: 100px; left: -10px; color: rgba(237, 195, 63, .12); }
+.quote-left h2 { color: #fff; font-size: 52px; font-weight: 700; line-height: 70px; margin: 20px 0 40px; position: relative; z-index: 1; }
+.quote-left .eyebrow { margin-top: 0; }
+.quote-left .lead { color: #8e99a8; font-size: 20px; line-height: 37px; }
+.quote .form-yellow { margin-top: 113px; }

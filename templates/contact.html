@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Contact - XTRA Construction{% endblock %}
+{% block content %}
+{% set banner_title = 'Contact' %}
+{% include "partials/_banner.html" %}
+
+<section class="contact">
+    <div class="container contact-in">
+        <div class="contact-left reveal">
+            <span class="watermark">CONTACT</span>
+            <p class="eyebrow">GET IN TOUCH WITH US</p>
+            <h2>Contact us now</h2>
+            <ul class="contact-list">
+                <li><span class="c-ico">{{ icon('phone') }}</span>Phone: +1 (818) 23 45 679</li>
+                <li><span class="c-ico">{{ icon('mail') }}</span>Email: Support@constrcution.com</li>
+                <li><span class="c-ico">{{ icon('pin') }}</span>Address: 2346 Johnson St. New York, USA</li>
+            </ul>
+        </div>
+        <form class="form form-navy ajax-form" action="{{ url_for('api_contact') }}" method="post" novalidate>
+            <div class="row">
+                <label>Your Name (required)<input type="text" name="name"><em class="err"></em></label>
+                <label>Your Email (required)<input type="email" name="email"><em class="err"></em></label>
+            </div>
+            <label>Subject<input type="text" name="subject"></label>
+            <label>Departemant
+                <select name="department">{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select>
+            </label>
+            <label>Your Message<textarea name="message" rows="6"></textarea><em class="err"></em></label>
+            <div class="form-foot form-foot-left">
+                <button type="submit" class="btn btn-yellow">Send</button>
+                <p class="form-status" role="status"></p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
