@@ -1,0 +1,45 @@
+<section class="h3-pricing" id="pricing">
+    <div class="h3-pricing-bg" style="background-image: url('{{ url_for('static', filename='img/home3/hero-bg.jpg') }}');"></div>
+    <div class="h3-pricing-tri" aria-hidden="true"></div>
+
+    <div class="h3-container">
+        <div class="h3-sec-head h3-sec-head--center h3-reveal">
+            <p class="h3-eyebrow">
+                <span class="h3-dot-line"><i></i></span>
+                <span>OUR PRICING PLANS</span>
+                <span class="h3-dot-line h3-dot-line--r"><i></i></span>
+            </p>
+            <h2 class="h3-sec-title h3-sec-title--light">Construction Packages &amp; Pricing</h2>
+        </div>
+
+        <div class="h3-pricing-grid">
+            {% for tier in h3_pricing %}
+            <article class="h3-price-card {{ 'is-featured' if tier.featured }} h3-reveal">
+                <div class="h3-price-head">
+                    <h5>{{ tier.name }}</h5>
+                    <div class="h3-price-val">{{ tier.price }}<small>{{ tier.unit }}</small></div>
+                    <p>{{ tier.subtitle }}</p>
+                </div>
+
+                <ul class="h3-price-features">
+                    {% for feat in tier.features %}
+                    <li>
+                        <span class="h3-feat-dot" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg>
+                        </span>
+                        <span>{{ feat }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="h3-price-cta">
+                    <a href="{{ url_for('contact') }}" class="h3-btn {{ 'h3-btn--primary' if tier.featured else 'h3-btn--dark' }}">
+                        <span class="h3-btn-text"><span>Get Started</span><span>Get Started</span></span>
+                        <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

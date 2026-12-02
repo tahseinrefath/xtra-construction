@@ -1,0 +1,80 @@
+<section class="h3-about" id="about">
+    <svg class="h3-about-watermark" viewBox="0 0 360 360" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M60 330V60h220M60 110l120-50M240 60v95M210 155h60l-30 35zM30 330h280M90 330V160h90v170"/>
+    </svg>
+
+    <div class="h3-container h3-about-grid">
+        <div class="h3-about-left h3-reveal">
+            <div class="h3-side-eyebrow">
+                <span>ABOUT US</span>
+                <div class="h3-v-line"><i></i></div>
+            </div>
+
+            <div class="h3-about-content">
+                <h2 class="h3-sec-title">Who We Are in the World of Construction</h2>
+                <p class="h3-about-desc">
+                    From residential developments to complex commercial builds, we deliver transparent engineering,
+                    disciplined site supervision, and enduring architectural quality on every square foot.
+                </p>
+
+                <div class="h3-about-features">
+                    <div class="h3-about-feat">
+                        <div class="h3-feat-ico">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4a8 8 0 0 0-5 14.2V22h10v-3.8A8 8 0 0 0 16 4zM12 26h8M14 29h4"/><circle cx="16" cy="12" r="2.5"/></svg>
+                        </div>
+                        <div>
+                            <h6>Design &amp; Build</h6>
+                            <p>Integrated architectural planning and turnkey site execution.</p>
+                        </div>
+                    </div>
+                    <div class="h3-about-feat">
+                        <div class="h3-feat-ico">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="16" height="24"/><path d="M10 10h8M10 15h8M10 20h5M24 12l4-4 2 2-8 10-3 1 1-3z"/></svg>
+                        </div>
+                        <div>
+                            <h6>General Contracting</h6>
+                            <p>Fixed-milestone budgeting, safety compliance, and QA control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('about') }}" class="h3-btn h3-btn--primary">
+                    <span class="h3-btn-text"><span>More About Us</span><span>More About Us</span></span>
+                    <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="h3-about-right h3-reveal">
+            <div class="h3-collage-wrap">
+                <div class="h3-collage-wedge" aria-hidden="true"></div>
+                <div class="h3-collage-circle">
+                    <div class="h3-wedge h3-wedge-1">
+                        <img src="{{ url_for('static', filename='img/home3/about-collage.jpg') }}" alt="Steel structure construction">
+                    </div>
+                    <div class="h3-wedge h3-wedge-2">
+                        <img src="{{ url_for('static', filename='img/home3/hero-pill.jpg') }}" alt="Site engineers planning">
+                    </div>
+                    <div class="h3-wedge h3-wedge-3">
+                        <img src="{{ url_for('static', filename='img/home3/hero-builders.jpg') }}" alt="Builders with architectural blueprints">
+                    </div>
+                </div>
+
+                <button type="button" class="h3-play-stamp" id="h3PlayVideoBtn" aria-label="Watch company video">
+                    <svg viewBox="0 0 126 126" class="h3-spin-slow">
+                        <defs>
+                            <path id="aboutPlayPath" d="M 63, 63 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
+                        </defs>
+                        <circle cx="63" cy="63" r="61" fill="#ffffff"/>
+                        <text fill="#0e121d" font-size="10.2" font-weight="700" letter-spacing="3.2">
+                            <textPath href="#aboutPlayPath">PLAY VIDEO &#8226; PLAY VIDEO &#8226; </textPath>
+                        </text>
+                    </svg>
+                    <span class="h3-play-tri" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

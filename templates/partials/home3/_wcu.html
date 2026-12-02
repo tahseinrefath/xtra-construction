@@ -1,0 +1,67 @@
+<section class="h3-wcu" id="why-us">
+    <div class="h3-wcu-bg" style="background-image: url('{{ url_for('static', filename='img/home3/hero-bg.jpg') }}');"></div>
+    <div class="h3-wcu-decors" aria-hidden="true">
+        <span class="h3-plus-grid"></span>
+        <span class="h3-chev-pattern"></span>
+    </div>
+
+    <div class="h3-container h3-wcu-grid">
+        <div class="h3-wcu-left h3-reveal">
+            <div class="h3-side-eyebrow h3-side-eyebrow--dark">
+                <span>WHY CHOOSE US</span>
+                <div class="h3-v-line"><i></i></div>
+            </div>
+
+            <div class="h3-wcu-body">
+                <h2 class="h3-sec-title h3-sec-title--light">Your Reliable Construction Partner</h2>
+                <p class="h3-wcu-intro">
+                    We combine experienced field engineering, rigorous site quality audits, and clear client
+                    communication to deliver every project without compromise.
+                </p>
+
+                <ul class="h3-wcu-steps">
+                    {% for item in h3_wcu %}
+                    <li class="{{ 'is-active' if item.active }}">
+                        <span class="h3-wcu-num">{{ item.no }}</span>
+                        <div>
+                            <h5>{{ item.title }}</h5>
+                            <p>{{ item.text }}</p>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <a href="{{ url_for('about') }}" class="h3-btn h3-btn--primary">
+                    <span class="h3-btn-text"><span>More About Us</span><span>More About Us</span></span>
+                    <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="h3-wcu-right h3-reveal">
+            <div class="h3-wcu-history">
+                <span class="h3-wcu-watermark" aria-hidden="true">&#8600;</span>
+                <span class="h3-since-label">SINCE</span>
+                <div class="h3-since-year">2003</div>
+                <p>
+                    Over two decades of structural mastery across custom homes, commercial towers, and
+                    industrial civil developments.
+                </p>
+                <a href="{{ url_for('about') }}" class="h3-history-link">
+                    <span>Read Our History</span>
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14L14 4M6 4h8v8"/></svg>
+                </a>
+            </div>
+
+            <div class="h3-wcu-quote">
+                <svg class="h3-quote-mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true">
+                    <path d="M0 18C0 8 6 2 16 0l2 5c-5 2-8 5-8 10h7v15H0V18zm22 0C22 8 28 2 38 0l2 5c-5 2-8 5-8 10h7v15H22V18z"/>
+                </svg>
+                <blockquote>
+                    “Excellent service, on-time delivery, and top-quality work—our dream home became a reality!”
+                </blockquote>
+                <cite>[ Lucas Theodore, Founder ]</cite>
+            </div>
+        </div>
+    </div>
+</section>

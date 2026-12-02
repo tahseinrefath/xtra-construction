@@ -1,0 +1,44 @@
+<section class="h3-team" id="team">
+    <div class="h3-container">
+        <div class="h3-team-head h3-reveal">
+            <div>
+                <p class="h3-eyebrow h3-eyebrow--left">
+                    <span class="h3-dot-line"><i></i></span>
+                    <span>MEET OUR TEAM</span>
+                </p>
+                <h2 class="h3-sec-title">Our Construction Experts</h2>
+            </div>
+            <a href="{{ url_for('about') }}" class="h3-btn h3-btn--primary">
+                <span class="h3-btn-text"><span>View All Team</span><span>View All Team</span></span>
+                <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+            </a>
+        </div>
+
+        <div class="h3-team-grid">
+            {% for member in h3_team %}
+            <article class="h3-team-card h3-reveal">
+                <div class="h3-team-bg" style="background-image: url('{{ url_for('static', filename='img/home3/' ~ member.image) }}');"></div>
+                <div class="h3-team-portrait">
+                    <img src="{{ url_for('static', filename='img/home3/' ~ member.image) }}" alt="{{ member.name }}">
+                </div>
+                <div class="h3-team-info">
+                    <h5>{{ member.name }}</h5>
+                    <span>{{ member.role }}</span>
+                </div>
+                <div class="h3-team-notch" aria-hidden="true"></div>
+                <div class="h3-team-share-wrap">
+                    <ul class="h3-team-socials">
+                        <li><a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">{{ icon('twitter') }}</a></li>
+                        <li><a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">{{ icon('youtube') }}</a></li>
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a></li>
+                    </ul>
+                    <button type="button" class="h3-team-share-btn" aria-label="Toggle social links for {{ member.name }}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                    </button>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

@@ -1,50 +1,45 @@
 {% extends "base.html" %}
-{% block title %}XTRA Construction - Home{% endblock %}
+{% block title %}XTRA Construction - Industry Construction &amp; Modern Building{% endblock %}
+
+{% block fonts %}
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home3.css') }}">
+{% endblock %}
+
+{% block site_header %}
+{% include "partials/home3/_header.html" %}
+{% endblock %}
+
 {% block content %}
+{% include "partials/home3/_hero.html" %}
+{% include "partials/home3/_about.html" %}
+{% include "partials/home3/_services.html" %}
+{% include "partials/home3/_wcu.html" %}
+{% include "partials/home3/_process.html" %}
+{% include "partials/home3/_team.html" %}
+{% include "partials/home3/_projects.html" %}
+{% include "partials/home3/_pricing.html" %}
+{% include "partials/home3/_testimonials.html" %}
+{% include "partials/home3/_blog.html" %}
 
-<section class="hero" id="hero">
-    <div class="hero-slides">
-
-        <!-- Slide 1 -->
-        <div class="slide slide-1 is-active">
-            <div class="stripes"><i></i><i></i><i></i></div>
-            <img class="hero-worker" src="{{ url_for('static', filename='img/hero-worker.svg') }}" alt="Smiling site worker">
-            <div class="container slide-in">
-                <h1 class="hero-title"><span>START</span><span>NEW</span><span class="y">PROJECTS</span></h1>
-                <p class="hero-sub">Don’t get framed by the competition,<br>trust our solid reputation.</p>
-                <a href="#" class="watch" id="watchBtn">
-                    <span class="play">{{ icon('play') }}</span>
-                    <span class="watch-text"><small>Watch video</small><b>Why choose us?</b></span>
-                </a>
-            </div>
+<div class="h3-video-modal" id="h3VideoModal" aria-hidden="true">
+    <div class="h3-video-box">
+        <button type="button" class="h3-video-close" id="h3VideoClose" aria-label="Close video">&times;</button>
+        <div class="h3-video-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <p>XTRA Construction — Company Overview &amp; Site Engineering Showcase</p>
         </div>
-
-        <!-- Slide 2 -->
-        <div class="slide slide-2">
-            <div class="slide-photo"></div>
-            <div class="slide-boxes">
-                <h2 class="box-navy">Committed to superior quality and results</h2>
-                <h3 class="box-yellow">We'll get it done, like us there are none</h3>
-            </div>
-        </div>
-    </div>
-
-    <div class="hero-arrows">
-        <button id="prevSlide" aria-label="Previous slide">{{ icon('chev-left') }}</button>
-        <button id="nextSlide" aria-label="Next slide">{{ icon('chev-right') }}</button>
-    </div>
-</section>
-
-{% include "partials/_tips.html" %}
-{% include "partials/_services_two.html" %}
-{% include "partials/_cta.html" %}
-{% include "partials/_process.html" %}
-{% include "partials/_quote.html" %}
-
-<div class="video-modal" id="videoModal" aria-hidden="true">
-    <div class="video-box">
-        <button class="video-close" id="videoClose" aria-label="Close">&times;</button>
-        <div class="video-placeholder">{{ icon('play') }}<p>Why choose us? - add your video here</p></div>
     </div>
 </div>
+{% endblock %}
+
+{% block site_footer %}
+{% include "partials/home3/_footer.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home3.js') }}"></script>
 {% endblock %}

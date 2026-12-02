@@ -1,0 +1,33 @@
+<section class="h3-process" id="process">
+    <div class="h3-container">
+        <div class="h3-sec-head h3-sec-head--center h3-reveal">
+            <p class="h3-eyebrow">
+                <span class="h3-dot-line"><i></i></span>
+                <span>HOW IT WORKS</span>
+                <span class="h3-dot-line h3-dot-line--r"><i></i></span>
+            </p>
+            <h2 class="h3-sec-title">Our Construction Process</h2>
+        </div>
+
+        <div class="h3-process-grid">
+            {% for step in h3_process %}
+            <article class="h3-proc-card h3-reveal">
+                <div class="h3-proc-halo">
+                    <span class="h3-proc-ico" aria-hidden="true">
+                        {% if step.icon == 'bulb' %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4a8 8 0 0 0-5 14.2V22h10v-3.8A8 8 0 0 0 16 4zM12 26h8M14 29h4"/></svg>
+                        {% elif step.icon == 'checklist' %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="4" width="20" height="24"/><path d="M10 11l2 2 4-4M18 12h4M10 19l2 2 4-4M18 20h4"/></svg>
+                        {% else %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4c4 4 6 9 6 14l-6 4-6-4c0-5 2-10 6-14z"/><circle cx="16" cy="14" r="2"/><path d="M10 18l-4 4v4l4-2M22 18l4 4v4l-4-2M14 24v4M18 24v4"/></svg>
+                        {% endif %}
+                    </span>
+                    <span class="h3-proc-step">{{ step.step }}</span>
+                    <h5>{{ step.title }}</h5>
+                    <p>{{ step.text }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

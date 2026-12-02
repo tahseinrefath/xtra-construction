@@ -6,8 +6,11 @@
     <title>{% block title %}XTRA Construction{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% block fonts %}
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {% endblock %}
     <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}">
+    {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
@@ -15,24 +18,31 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    {% endblock %}
 </head>
 <body class="page-{{ page }}">
 
     <div class="preloader" id="preloader"><span class="spinner"></span></div>
 
+    {% block site_header %}
     {% include "partials/_topbar.html" %}
     {% include "partials/_header.html" %}
+    {% endblock %}
 
     <main>
         {% block content %}{% endblock %}
     </main>
 
+    {% block site_footer %}
     {% include "partials/_footer.html" %}
+    {% endblock %}
 
     <button class="to-top" id="toTop" aria-label="Back to top">{{ icon('arrow-up') }}</button>
 
+    {% block scripts %}
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='js/slider.js') }}"></script>
     <script src="{{ url_for('static', filename='js/forms.js') }}"></script>
+    {% endblock %}
 </body>
 </html>

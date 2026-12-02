@@ -1,0 +1,41 @@
+<section class="h3-services" id="services">
+    <div class="h3-container">
+        <div class="h3-sec-head h3-sec-head--center h3-reveal">
+            <p class="h3-eyebrow">
+                <span class="h3-dot-line"><i></i></span>
+                <span>WHAT WE DO</span>
+                <span class="h3-dot-line h3-dot-line--r"><i></i></span>
+            </p>
+            <h2 class="h3-sec-title">Our Construction Services</h2>
+        </div>
+
+        <div class="h3-services-grid">
+            {% for s in h3_services %}
+            <article class="h3-svc-card h3-reveal">
+                <div class="h3-svc-body">
+                    <h5>{{ s.title }}</h5>
+                    <p>{{ s.text }}</p>
+                    <a href="{{ url_for('services') }}" class="h3-text-link">
+                        <span>READ MORE</span>
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                    </a>
+                </div>
+                <div class="h3-svc-media">
+                    <div class="h3-svc-img-clip">
+                        <img src="{{ url_for('static', filename='img/home3/' ~ s.image) }}" alt="{{ s.title }}">
+                    </div>
+                    <span class="h3-svc-badge" aria-hidden="true">
+                        {% if s.icon == 'residential' %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15L16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>
+                        {% elif s.icon == 'renovation' %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 27h22M8 27V12l8-6 8 6v15M13 18h6M16 15v6"/></svg>
+                        {% else %}
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17L16 6l13 11M6 15v12h20V15M11 27v-7h10v7M21 9V5h4v7"/></svg>
+                        {% endif %}
+                    </span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

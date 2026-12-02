@@ -1,0 +1,66 @@
+<section class="h3-hero" id="hero">
+    <div class="h3-hero-bg" style="background-image: url('{{ url_for('static', filename='img/home3/hero-bg.jpg') }}');"></div>
+    <div class="h3-hero-grid-lines" aria-hidden="true"></div>
+    <div class="h3-hero-shape" aria-hidden="true"></div>
+
+    <div class="h3-fluid-container h3-hero-inner">
+        <div class="h3-hero-top">
+            <h1 class="h3-hero-title">
+                <span class="h3-hero-row-1">
+                    <span class="h3-solid">QUALITY</span>
+                    <span class="h3-stroke">CONSTRUCTION</span>
+                </span>
+                <span class="h3-hero-row-2">
+                    <span class="h3-hero-arrow-lg" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"><path d="M12 12l38 38M50 18v32H18"/></svg>
+                    </span>
+                    <span class="h3-hero-pill">
+                        <img src="{{ url_for('static', filename='img/home3/hero-pill.jpg') }}" alt="Construction engineers reviewing site blueprints">
+                    </span>
+                    <span class="h3-hero-stack">
+                        <span>FOR MODERN</span>
+                        <span>LIVING</span>
+                    </span>
+                </span>
+            </h1>
+        </div>
+
+        <div class="h3-hero-bottom">
+            <div class="h3-hero-photo">
+                <img src="{{ url_for('static', filename='img/home3/hero-builders.jpg') }}" alt="Smiling site builders holding construction plans">
+            </div>
+
+            <div class="h3-hero-copy">
+                <div class="h3-hero-lead-wrap">
+                    <p>We provide tailored construction and engineering solutions backed by precision planning, certified safety, and proven craftsmanship —</p>
+                    <div class="h3-orange-divider" aria-hidden="true"><span></span><i></i></div>
+                    <p>helping residential and commercial clients build structures that endure.</p>
+                </div>
+
+                <div class="h3-hero-cta-wrap">
+                    <a href="{{ url_for('contact') }}" class="h3-btn h3-btn--primary">
+                        <span class="h3-btn-text"><span>Get Started</span><span>Get Started</span></span>
+                        <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#about" class="h3-hero-stamp-tab" aria-label="Scroll to About Us">
+        <div class="h3-stamp-circle">
+            <svg viewBox="0 0 120 120" class="h3-spin-slow">
+                <defs>
+                    <path id="heroStampPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+                <text fill="#0e121d" font-size="9.2" font-weight="700" letter-spacing="2.3">
+                    <textPath href="#heroStampPath">XTRA CONSTRUCTION &#8226; SINCE 2003 &#8226; BUILD SMART &#8226; </textPath>
+                </text>
+            </svg>
+            <span class="h3-stamp-star" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+            </span>
+        </div>
+    </a>
+</section>

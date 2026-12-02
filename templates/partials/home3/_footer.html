@@ -1,0 +1,75 @@
+<footer class="h3-footer">
+    <div class="h3-footer-bg" style="background-image: url('{{ url_for('static', filename='img/home3/hero-bg.jpg') }}');"></div>
+    <div class="h3-footer-accents" aria-hidden="true"></div>
+
+    <div class="h3-container">
+        <div class="h3-footer-knockout" style="background-image: url('{{ url_for('static', filename='img/home3/hero-bg.jpg') }}');">
+            INDUSTRY CONSTRUCTION
+        </div>
+
+        <div class="h3-footer-main">
+            <div class="h3-footer-col h3-footer-links-wrap">
+                <div class="h3-footer-links">
+                    <h6>QUICK LINKS</h6>
+                    <ul>
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('services') }}">Services</a></li>
+                        <li><a href="{{ url_for('blog') }}">Articles &amp; Blog</a></li>
+                    </ul>
+                </div>
+                <div class="h3-footer-links">
+                    <h6>SERVICES</h6>
+                    <ul>
+                        <li><a href="{{ url_for('services') }}">Residential Construction</a></li>
+                        <li><a href="{{ url_for('services') }}">Industrial Construction</a></li>
+                        <li><a href="{{ url_for('services') }}">Renovation &amp; Remodeling</a></li>
+                        <li><a href="{{ url_for('services') }}">Civil Infrastructure</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="h3-footer-col h3-footer-brand">
+                <a href="{{ url_for('home') }}" class="h3-logo" aria-label="XTRA Construction">
+                    <svg class="h3-logo-mark" viewBox="0 0 46 46" aria-hidden="true">
+                        <rect x="4" y="20" width="9" height="22" fill="#ff5e14"/>
+                        <polygon points="18,10 28,4 28,42 18,42" fill="#ff5e14"/>
+                        <polygon points="32,14 42,20 42,42 32,42" fill="#ffffff"/>
+                        <rect x="2" y="42" width="42" height="2" fill="#ff5e14"/>
+                    </svg>
+                    <span class="h3-logo-words">
+                        <strong>XTRA</strong>
+                        <small>CONSTRUCTION</small>
+                    </span>
+                </a>
+                <p>
+                    Delivering dependable residential, commercial, and industrial engineering with precision planning and enduring workmanship since 2003.
+                </p>
+                <ul class="h3-footer-socials">
+                    <li><a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">{{ icon('linkedin') }}</a></li>
+                    <li><a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">{{ icon('twitter') }}</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">{{ icon('instagram') }}</a></li>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">{{ icon('facebook') }}</a></li>
+                </ul>
+            </div>
+
+            <div class="h3-footer-col h3-footer-newsletter">
+                <h5>OUR NEWSLETTER</h5>
+                <form class="h3-newsletter-form" id="h3NewsletterForm" novalidate>
+                    <input type="email" id="h3NewsletterEmail" placeholder="Enter your email address..." aria-label="Email address" required>
+                    <button type="submit">SUBSCRIBE NOW</button>
+                </form>
+                <p class="h3-newsletter-status" id="h3NewsletterStatus" role="status"></p>
+                <ul class="h3-footer-legal">
+                    <li><a href="{{ url_for('faq') }}">Terms &amp; Conditions</a></li>
+                    <li><a href="{{ url_for('faq') }}">Privacy Policy</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="h3-footer-bottom">
+            <p>Copyright &copy; 2026 All Rights Reserved <span>XTRA Construction</span></p>
+        </div>
+    </div>
+</footer>

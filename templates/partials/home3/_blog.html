@@ -1,0 +1,40 @@
+<section class="h3-blog" id="blog">
+    <div class="h3-container">
+        <div class="h3-sec-head h3-sec-head--center h3-reveal">
+            <p class="h3-eyebrow">
+                <span class="h3-dot-line"><i></i></span>
+                <span>LATEST BLOG</span>
+                <span class="h3-dot-line h3-dot-line--r"><i></i></span>
+            </p>
+            <h2 class="h3-sec-title">Our News &amp; Articles</h2>
+        </div>
+
+        <div class="h3-blog-list">
+            {% for post in h3_blog %}
+            <article class="h3-blog-row {{ 'is-reverse' if post.reverse }} h3-reveal">
+                <div class="h3-blog-media">
+                    <img src="{{ url_for('static', filename='img/home3/' ~ post.image) }}" alt="{{ post.title }}">
+                    <div class="h3-blog-date">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="13"/><path d="M3 8h14M7 2v3M13 2v3"/></svg>
+                        <span>{{ post.date }}</span>
+                    </div>
+                    <span class="h3-blog-connector" aria-hidden="true"><i></i></span>
+                </div>
+
+                <div class="h3-blog-body">
+                    <div class="h3-blog-meta">
+                        <span>&#8212; {{ post.author }} By</span>
+                        <span>&#8212; {{ post.comments }}</span>
+                    </div>
+                    <h5>{{ post.title }}</h5>
+                    <p>{{ post.excerpt }}</p>
+                    <a href="{{ url_for('blog') }}" class="h3-btn h3-btn--outline">
+                        <span class="h3-btn-text"><span>View More</span><span>View More</span></span>
+                        <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

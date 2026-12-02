@@ -5,6 +5,16 @@ from flask import Flask, jsonify, render_template, request
 
 from config import Config
 from database.db import save_form
+from home3_data import (
+    HOME3_BLOG,
+    HOME3_PRICING,
+    HOME3_PROCESS,
+    HOME3_PROJECTS,
+    HOME3_SERVICES,
+    HOME3_TEAM,
+    HOME3_TESTIMONIALS,
+    HOME3_WCU_STEPS,
+)
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -86,8 +96,18 @@ def inject_globals():
 # ---------------------------------------------------------------------------
 @app.route("/")
 def home():
-    return render_template("index.html", page="home", tips=TIPS,
-                           services=SERVICES_DETAIL, steps=STEPS)
+    return render_template(
+        "index.html",
+        page="home",
+        h3_services=HOME3_SERVICES,
+        h3_wcu=HOME3_WCU_STEPS,
+        h3_process=HOME3_PROCESS,
+        h3_team=HOME3_TEAM,
+        h3_projects=HOME3_PROJECTS,
+        h3_pricing=HOME3_PRICING,
+        h3_testimonials=HOME3_TESTIMONIALS,
+        h3_blog=HOME3_BLOG,
+    )
 
 
 @app.route("/about")

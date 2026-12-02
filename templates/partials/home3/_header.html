@@ -1,0 +1,126 @@
+<header class="h3-header" id="h3Header">
+    <div class="h3-header-inner">
+        <div class="h3-header-brand">
+            <a href="{{ url_for('home') }}" class="h3-logo" aria-label="XTRA Construction Home">
+                <svg class="h3-logo-mark" viewBox="0 0 46 46" aria-hidden="true">
+                    <rect x="4" y="20" width="9" height="22" fill="#ff5e14"/>
+                    <polygon points="18,10 28,4 28,42 18,42" fill="#ff5e14"/>
+                    <polygon points="32,14 42,20 42,42 32,42" fill="#ffffff"/>
+                    <rect x="2" y="42" width="42" height="2" fill="#ff5e14"/>
+                </svg>
+                <span class="h3-logo-words">
+                    <strong>XTRA</strong>
+                    <small>CONSTRUCTION</small>
+                </span>
+            </a>
+        </div>
+
+        <nav class="h3-nav" aria-label="Main navigation">
+            <ul class="h3-nav-list">
+                <li class="h3-has-sub">
+                    <a href="{{ url_for('home') }}" class="is-active">Home <span class="h3-caret" aria-hidden="true">&#9662;</span></a>
+                    <ul class="h3-dropdown">
+                        <li><a href="{{ url_for('home') }}">Industry Construction</a></li>
+                        <li><a href="#services">Construction Services</a></li>
+                        <li><a href="#projects">Featured Projects</a></li>
+                    </ul>
+                </li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li class="h3-has-sub">
+                    <a href="{{ url_for('services') }}">Services <span class="h3-caret" aria-hidden="true">&#9662;</span></a>
+                    <ul class="h3-dropdown">
+                        <li><a href="{{ url_for('services') }}">All Services</a></li>
+                        <li><a href="#services">Residential &amp; Commercial</a></li>
+                        <li><a href="#process">Construction Process</a></li>
+                    </ul>
+                </li>
+                <li class="h3-has-sub">
+                    <a href="#projects">Pages <span class="h3-caret" aria-hidden="true">&#9662;</span></a>
+                    <ul class="h3-dropdown">
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#pricing">Pricing Plans</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                    </ul>
+                </li>
+                <li class="h3-has-sub">
+                    <a href="{{ url_for('blog') }}">Blog <span class="h3-caret" aria-hidden="true">&#9662;</span></a>
+                    <ul class="h3-dropdown">
+                        <li><a href="{{ url_for('blog') }}">Blog Grid</a></li>
+                        <li><a href="#blog">Latest Articles</a></li>
+                    </ul>
+                </li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="h3-header-actions">
+            <button type="button" class="h3-icon-btn" id="h3SearchTrigger" aria-label="Open search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+            </button>
+            <a href="{{ url_for('contact') }}" class="h3-btn h3-btn--dark h3-header-cta">
+                <span class="h3-btn-text"><span>Get A Quote</span><span>Get A Quote</span></span>
+                <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+            </a>
+            <button type="button" class="h3-icon-btn h3-menu-toggle" id="h3DrawerOpen" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Search Overlay -->
+<div class="h3-search-modal" id="h3SearchModal" aria-hidden="true">
+    <button type="button" class="h3-search-close" id="h3SearchClose" aria-label="Close search">&times;</button>
+    <div class="h3-search-box">
+        <form action="{{ url_for('services') }}" method="get">
+            <input type="text" name="q" id="h3SearchInput" placeholder="Search services, projects, or building solutions..." aria-label="Search">
+            <button type="submit" aria-label="Submit search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Mobile / Contact Offcanvas Drawer -->
+<div class="h3-drawer-backdrop" id="h3DrawerBackdrop" aria-hidden="true"></div>
+<aside class="h3-drawer" id="h3Drawer" aria-hidden="true" aria-label="Navigation and Contact Drawer">
+    <div class="h3-drawer-head">
+        <a href="{{ url_for('home') }}" class="h3-logo">
+            <svg class="h3-logo-mark" viewBox="0 0 46 46" aria-hidden="true">
+                <rect x="4" y="20" width="9" height="22" fill="#ff5e14"/>
+                <polygon points="18,10 28,4 28,42 18,42" fill="#ff5e14"/>
+                <polygon points="32,14 42,20 42,42 32,42" fill="#ffffff"/>
+                <rect x="2" y="42" width="42" height="2" fill="#ff5e14"/>
+            </svg>
+            <span class="h3-logo-words">
+                <strong>XTRA</strong>
+                <small>CONSTRUCTION</small>
+            </span>
+        </a>
+        <button type="button" class="h3-drawer-close" id="h3DrawerClose" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <nav class="h3-drawer-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="#projects" class="h3-drawer-anchor">Projects</a>
+        <a href="#pricing" class="h3-drawer-anchor">Pricing Plans</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+        <a href="{{ url_for('blog') }}">Blog</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+
+    <div class="h3-drawer-contact">
+        <h6>Contact Us</h6>
+        <p><strong>Address:</strong> 612-7 Roanoke Rd, Toronto, ON M4D 23</p>
+        <p><strong>Email:</strong> <a href="mailto:hello@xtraconstruction.com">hello@xtraconstruction.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+18182345678">{{ phone }}</a></p>
+        <a href="{{ url_for('contact') }}" class="h3-btn h3-btn--primary" style="margin-top: 16px; width: 100%; justify-content: center;">
+            <span class="h3-btn-text"><span>Get A Quote</span><span>Get A Quote</span></span>
+            <svg class="h3-btn-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+        </a>
+    </div>
+</aside>

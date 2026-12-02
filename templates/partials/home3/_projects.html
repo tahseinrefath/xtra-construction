@@ -1,0 +1,36 @@
+<section class="h3-projects" id="projects">
+    <div class="h3-fluid-container">
+        <div class="h3-projects-track" id="h3ProjectsTrack" data-active="1">
+            {% for p in h3_projects %}
+            <article class="h3-proj-slide {{ 'is-center' if loop.index0 == 1 }}" data-index="{{ loop.index0 }}">
+                <div class="h3-proj-img">
+                    <img src="{{ url_for('static', filename='img/home3/' ~ p.image) }}" alt="{{ p.title }}">
+                </div>
+                <div class="h3-proj-caption">
+                    <div>
+                        <span>&#8212; {{ p.category }}</span>
+                        <h6>{{ p.title }}</h6>
+                    </div>
+                    <a href="{{ url_for('services') }}" class="h3-proj-arrow" aria-label="View {{ p.title }}">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l10 10M14 5v9H5"/></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="h3-proj-controls">
+            <button type="button" class="h3-proj-nav" id="h3ProjPrev" aria-label="Previous project">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9H4M9 4L4 9l5 5"/></svg>
+            </button>
+            <div class="h3-proj-dots" id="h3ProjDots">
+                {% for p in h3_projects %}
+                <button type="button" class="{{ 'is-active' if loop.index0 == 1 }}" data-dot="{{ loop.index0 }}" aria-label="Show {{ p.title }}"></button>
+                {% endfor %}
+            </div>
+            <button type="button" class="h3-proj-nav" id="h3ProjNext" aria-label="Next project">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h10M9 4l5 5-5 5"/></svg>
+            </button>
+        </div>
+    </div>
+</section>
