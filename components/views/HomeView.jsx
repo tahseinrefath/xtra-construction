@@ -1,104 +1,87 @@
 'use client';
 
-import React, { useState } from 'react';
-import TopBar from '@/components/layout/TopBar';
-import Header from '@/components/layout/Header';
-import MobileDrawer from '@/components/layout/MobileDrawer';
-import SearchModal from '@/components/layout/SearchModal';
-import Footer from '@/components/layout/Footer';
-import BackToTop from '@/components/layout/BackToTop';
-import Toast from '@/components/ui/Toast';
-
-import HeroSlider from '@/components/home/HeroSlider';
-import FeatureCards from '@/components/home/FeatureCards';
-import AboutSection from '@/components/home/AboutSection';
-import ServicesSection from '@/components/home/ServicesSection';
-import ProcessSection from '@/components/home/ProcessSection';
-import ProjectsGallery from '@/components/home/ProjectsGallery';
-import QuoteSection from '@/components/home/QuoteSection';
-import TestimonialsSlider from '@/components/home/TestimonialsSlider';
-import MapSection from '@/components/home/MapSection';
-import PartnersBar from '@/components/home/PartnersBar';
+import React, { useEffect, useState } from 'react';
+import '@/styles/home3.css';
+import Home3Header from '@/components/home3/Home3Header';
+import Home3Hero from '@/components/home3/Home3Hero';
+import Home3AboutServicesWcu from '@/components/home3/Home3AboutServicesWcu';
+import Home3ProcessTeamProjects from '@/components/home3/Home3ProcessTeamProjects';
+import Home3PricingTestimonialsBlog from '@/components/home3/Home3PricingTestimonialsBlog';
+import Home3Footer from '@/components/home3/Home3Footer';
 import CookieConsent from '@/components/ui/CookieConsent';
 
 export default function HomeView() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchFeedback, setSearchFeedback] = useState(null);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
 
-  const handleSearch = (term) => {
-    setSearchFeedback(`Searching for "${term}" across all projects and services.`);
-  };
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 400);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setVideoOpen(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   return (
-    <div className="flex-1 flex flex-col min-h-screen">
-      {/* 1. Top Bar */}
-      <TopBar onOpenSearch={() => setSearchOpen(true)} />
+    <div className="h3-page flex-1 flex flex-col min-h-screen">
+      <Home3Header />
 
-      {/* 2. Main Sticky Header */}
-      <Header onOpenMobile={() => setMobileMenuOpen(true)} />
-
-      {/* Mobile Drawer */}
-      <MobileDrawer
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-        onOpenSearch={() => setSearchOpen(true)}
-      />
-
-      {/* Search Modal */}
-      <SearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onSearch={handleSearch}
-      />
-
-      {/* Main Content Body */}
       <main className="flex-1">
-        {/* 3. Hero Section Slider */}
-        <HeroSlider />
-
-        {/* 4. Features At A Glance (Overlapping Hero) */}
-        <FeatureCards />
-
-        {/* 5. About Our Company */}
-        <AboutSection />
-
-        {/* 6. Construction Services & Dream Callout */}
-        <ServicesSection />
-
-        {/* 7. Process of Construction (01, 02, 03 Steps) */}
-        <ProcessSection />
-
-        {/* 8. Portfolio Showcase / Latest Projects */}
-        <ProjectsGallery />
-
-        {/* 9. Request a Free & Fair Quote Form */}
-        <QuoteSection />
-
-        {/* 10. Testimonials Slider */}
-        <TestimonialsSlider />
-
-        {/* 11. Map / Contact Section */}
-        <MapSection />
-
-        {/* 12. Partners / Client Logos Bar */}
-        <PartnersBar />
+        <Home3Hero />
+        <Home3AboutServicesWcu onPlayVideo={() => setVideoOpen(true)} />
+        <Home3ProcessTeamProjects />
+        <Home3PricingTestimonialsBlog />
       </main>
 
-      {/* 12. Footer & Copyright Bar */}
-      <Footer />
+      <Home3Footer />
 
-      {/* Floating Back to Top Button */}
-      <BackToTop />
+      {showTop && (
+        <button
+          type="button"
+          className="h3-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 20V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      )}
 
-      {/* Feedback Toast */}
-      <Toast
-        isOpen={Boolean(searchFeedback)}
-        message={searchFeedback}
-        onClose={() => setSearchFeedback(null)}
-      />
+      {videoOpen && (
+        <div
+          className="h3-video-modal"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setVideoOpen(false);
+          }}
+        >
+          <div className="h3-video-box">
+            <button
+              type="button"
+              className="h3-video-close"
+              onClick={() => setVideoOpen(false)}
+              aria-label="Close video"
+            >
+              &times;
+            </button>
+            <div className="h3-video-placeholder">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <p>XTRA Construction — Company Overview &amp; Site Engineering Showcase</p>
+            </div>
+          </div>
+        </div>
+      )}
 
-      {/* Cookie Consent Banner */}
       <CookieConsent />
     </div>
   );
